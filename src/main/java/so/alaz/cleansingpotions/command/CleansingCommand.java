@@ -30,7 +30,7 @@ public final class CleansingCommand {
     private static final SuggestionProvider<CommandSourceStack> POTIONS =
         (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("cleansing", "soothing", "purging"), builder);
     private static final SuggestionProvider<CommandSourceStack> VARIANTS =
-        (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("regular", "splash", "lingering"), builder);
+        (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("regular", "splash", "lingering", "arrow"), builder);
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("cleansingpotions")

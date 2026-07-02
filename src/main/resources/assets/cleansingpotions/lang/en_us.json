@@ -2,6 +2,7 @@
   "item.cleansingpotions.cleansing_potion": "Cleansing Potion",
   "item.cleansingpotions.cleansing_splash_potion": "Splash Cleansing Potion",
   "item.cleansingpotions.cleansing_lingering_potion": "Lingering Cleansing Potion",
+  "item.cleansingpotions.cleansing_arrow": "Cleansing Arrow",
 
   "potion.cleansingpotions.cleansing": "Potion of Cleansing",
   "potion.cleansingpotions.soothing": "Potion of Soothing",
@@ -11,7 +12,7 @@
   "command.cleansingpotions.given": "Gave a %s to %s.",
   "command.cleansingpotions.given_many": "Gave a %s to %s players.",
   "command.cleansingpotions.unknown_potion": "Unknown potion '%s'. Use cleansing, soothing, or purging.",
-  "command.cleansingpotions.unknown_variant": "Unknown variant '%s'. Use regular, splash, or lingering.",
+  "command.cleansingpotions.unknown_variant": "Unknown variant '%s'. Use regular, splash, lingering, or arrow.",
   "command.cleansingpotions.testerror": "Reported an intentional test error to FastStats.",
   "command.cleansingpotions.testerror_disabled": "Metrics are disabled in the config, so no error was reported.",
   "command.cleansingpotions.testerror_unsupported": "FastStats error tracking is only available on Minecraft 26.x.",

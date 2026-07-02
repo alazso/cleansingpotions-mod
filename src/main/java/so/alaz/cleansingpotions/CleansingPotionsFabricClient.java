@@ -15,6 +15,8 @@ public class CleansingPotionsFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         EntityRendererRegistry.register(ModEntities.CLEANSING_POTION, ThrownItemRenderer::new);
         EntityRendererRegistry.register(ModEntities.CLEANSING_CLOUD, NoopRenderer::new);
+        EntityRendererRegistry.register(ModEntities.CLEANSING_ARROW,
+            so.alaz.cleansingpotions.client.CleansingArrowRenderer::new);
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> UpdateNotifier.onJoin());
     }
 }

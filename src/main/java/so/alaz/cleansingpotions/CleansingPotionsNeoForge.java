@@ -76,6 +76,8 @@ public class CleansingPotionsNeoForge {
     private void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.CLEANSING_POTION, ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.CLEANSING_CLOUD, NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.CLEANSING_ARROW,
+            so.alaz.cleansingpotions.client.CleansingArrowRenderer::new);
     }
 
     private void onRegisterCommands(RegisterCommandsEvent event) {
