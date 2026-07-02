@@ -19,6 +19,7 @@ public final class MilkItemFactory {
             case REGULAR -> ModItems.CLEANSING;
             case SPLASH -> ModItems.SPLASH;
             case LINGERING -> ModItems.LINGERING;
+            case ARROW -> ModItems.ARROW;
         };
         ItemStack stack = new ItemStack(item);
         stack.set(ModComponents.CLEANSE_MODE, mode);
@@ -30,14 +31,18 @@ public final class MilkItemFactory {
     }
 
     private static Component name(MilkVariant variant, CleanseMode mode) {
-        String prefix = switch (variant) {
-            case REGULAR -> "";
-            case SPLASH -> "Splash ";
-            case LINGERING -> "Lingering ";
+        String text = switch (variant) {
+            case REGULAR -> CleansingConfig.get().appearance(mode).name;
+            case SPLASH -> "Splash " + CleansingConfig.get().appearance(mode).name;
+            case LINGERING -> "Lingering " + CleansingConfig.get().appearance(mode).name;
+            case ARROW -> capitalize(mode.potionName()) + " Arrow";
         };
-        String text = prefix + CleansingConfig.get().appearance(mode).name;
         return Component.literal(text)
             .withStyle(style -> style.withItalic(false).withColor(ChatFormatting.WHITE));
+    }
+
+    private static String capitalize(String s) {
+        return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 
     private static ItemLore lore(CleanseMode mode) {

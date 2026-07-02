@@ -43,6 +43,8 @@ public final class CleansingConfig {
 
     public boolean splashEnabled = true;
     public boolean lingeringEnabled = true;
+    public boolean arrowsEnabled = true;
+    public double arrowDamageMultiplier = 1.0;
 
     public boolean onlyThrower = false;
     public double radius = 4.0;
@@ -84,6 +86,7 @@ public final class CleansingConfig {
             case REGULAR -> true;
             case SPLASH -> splashEnabled;
             case LINGERING -> lingeringEnabled;
+            case ARROW -> arrowsEnabled;
         };
     }
 

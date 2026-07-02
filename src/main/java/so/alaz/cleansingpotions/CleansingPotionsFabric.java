@@ -27,10 +27,13 @@ public class CleansingPotionsFabric implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM, ModItems.CLEANSING_KEY, ModItems.CLEANSING);
         Registry.register(BuiltInRegistries.ITEM, ModItems.SPLASH_KEY, ModItems.SPLASH);
         Registry.register(BuiltInRegistries.ITEM, ModItems.LINGERING_KEY, ModItems.LINGERING);
+        Registry.register(BuiltInRegistries.ITEM, ModItems.ARROW_KEY, ModItems.ARROW);
         Registry.register(BuiltInRegistries.ENTITY_TYPE,
             ModEntities.CLEANSING_POTION_KEY, ModEntities.CLEANSING_POTION);
         Registry.register(BuiltInRegistries.ENTITY_TYPE,
             ModEntities.CLEANSING_CLOUD_KEY, ModEntities.CLEANSING_CLOUD);
+        Registry.register(BuiltInRegistries.ENTITY_TYPE,
+            ModEntities.CLEANSING_ARROW_KEY, ModEntities.CLEANSING_ARROW);
 
         CleansingPotions.init();
 

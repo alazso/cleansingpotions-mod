@@ -18,6 +18,7 @@ stonecutter {
         replace("ResourceLocation", "Identifier")
         replace("location()", "identifier()")
         replace("projectile.ThrowableItemProjectile", "projectile.throwableitemprojectile.ThrowableItemProjectile")
+        replace("projectile.AbstractArrow", "projectile.arrow.AbstractArrow")
     }
     // 26.2 moved the toast manager off Minecraft onto Gui: getToastManager() -> gui.toastManager().
     replacements.string(current.parsed >= "26.2") {

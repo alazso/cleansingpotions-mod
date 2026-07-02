@@ -63,11 +63,13 @@ public class CleansingPotionsNeoForge {
             helper.register(ModItems.CLEANSING_KEY, ModItems.CLEANSING);
             helper.register(ModItems.SPLASH_KEY, ModItems.SPLASH);
             helper.register(ModItems.LINGERING_KEY, ModItems.LINGERING);
+            helper.register(ModItems.ARROW_KEY, ModItems.ARROW);
         });
         event.register(Registries.ENTITY_TYPE, helper -> {
             ModEntities.build();
             helper.register(ModEntities.CLEANSING_POTION_KEY, ModEntities.CLEANSING_POTION);
             helper.register(ModEntities.CLEANSING_CLOUD_KEY, ModEntities.CLEANSING_CLOUD);
+            helper.register(ModEntities.CLEANSING_ARROW_KEY, ModEntities.CLEANSING_ARROW);
         });
     }
 

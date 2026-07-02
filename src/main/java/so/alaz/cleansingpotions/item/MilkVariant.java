@@ -6,7 +6,8 @@ public enum MilkVariant {
 
     REGULAR,
     SPLASH,
-    LINGERING;
+    LINGERING,
+    ARROW;
 
     public String tag() {
         return name().toLowerCase(Locale.ROOT);

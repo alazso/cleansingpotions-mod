@@ -11,10 +11,12 @@ public final class ModItems {
     public static final ResourceKey<Item> CLEANSING_KEY = key("cleansing_potion");
     public static final ResourceKey<Item> SPLASH_KEY = key("cleansing_splash_potion");
     public static final ResourceKey<Item> LINGERING_KEY = key("cleansing_lingering_potion");
+    public static final ResourceKey<Item> ARROW_KEY = key("cleansing_arrow");
 
     public static CleansingPotionItem CLEANSING;
     public static CleansingThrowItem SPLASH;
     public static CleansingThrowItem LINGERING;
+    public static CleansingArrowItem ARROW;
 
     public static void build() {
         if (CLEANSING != null) {
@@ -29,6 +31,8 @@ public final class ModItems {
         LINGERING = new CleansingThrowItem(new Item.Properties()
             .setId(LINGERING_KEY)
             .stacksTo(1));
+        ARROW = new CleansingArrowItem(new Item.Properties()
+            .setId(ARROW_KEY));
     }
 
     private static ResourceKey<Item> key(String name) {
