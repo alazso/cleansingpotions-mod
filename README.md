@@ -16,10 +16,10 @@ There are three different potions. They all come in Regular Bottle, Splash, and 
 All Potions:
 <div class="spoiler">![image](https://cdn.alaz.so/out_all.gif)</div>
 
-**Potion of Cleansing** clears every effect at once, good and bad, much like drinking milk (anything on the `forceKeep` list stays): <div class="spoiler">This shows the Potion of Cleansing removing all of the potions effects from myself: ![image](https://cdn.alaz.so/out_cleansing.gif)</div>
-**Potion of Soothing** clears only the harmful effects and leaves your buffs alone: <div class="spoiler">This shows the Potion of Soothing solely removing the negative effects from myself: ![image](https://cdn.alaz.so/out_soothing.gif)</div>
+**Potion of Cleansing** clears every effect at once, good and bad, much like drinking milk (anything on the `forceKeep` list stays): <div class="spoiler">This shows the Potion of Cleansing removing all of the potions effects from myself: ![image](https://cdn.alaz.so/o_cleansing.gif)</div>
+**Potion of Soothing** clears only the harmful effects and leaves your buffs alone: <div class="spoiler">This shows the Potion of Soothing solely removing the negative effects from myself: ![image](https://cdn.alaz.so/o_soothing.gif)</div>
 **Potion of Purging** clears only the beneficial effects, which makes a well-aimed splash a real
-  tool in a fight: <div class="spoiler">This shows the Potion of Purging solely removing the good effects from myself: ![image](https://cdn.alaz.so/out_purge.gif)</div>
+  tool in a fight: <div class="spoiler">This shows the Potion of Purging solely removing the good effects from myself: ![image](https://cdn.alaz.so/o_purging.gif)</div>
 
 ## Brewing
 
