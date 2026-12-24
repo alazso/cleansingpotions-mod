@@ -1,8 +1,8 @@
 plugins {
     id("dev.kikugie.stonecutter")
     // Minecraft 26.x is unobfuscated, so the plain loom plugin applies with no remapping step.
-    id("net.fabricmc.fabric-loom") version "1.19.3" apply false
-    id("net.neoforged.moddev") version "2.0.148" apply false
+    id("net.fabricmc.fabric-loom") version "1.19.7" apply false
+    id("net.neoforged.moddev") version "2.0.151" apply false
     id("me.modmuss50.mod-publish-plugin") version "2.2.1" apply false
 }
 
