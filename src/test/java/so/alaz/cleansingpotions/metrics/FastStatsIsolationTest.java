@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.InvocationTargetException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
@@ -74,9 +75,16 @@ class FastStatsIsolationTest {
     }
 
     @Test
-    void fabricHolderFailsToLinkWithoutFastStats() {
+    void fabricHolderThrowsALinkageErrorWithoutFastStats() {
         assumeTrue(compiled(FABRIC_ENTRYPOINT), "the Fabric holder exists only on Fabric nodes");
-        assertThrows(LinkageError.class, () -> Class.forName(PACKAGE + "metrics.FabricFastStats", true, hidingLoader()));
+        assertThrows(LinkageError.class, () -> {
+            Class<?> holder = Class.forName(PACKAGE + "metrics.FabricFastStats", true, hidingLoader());
+            try {
+                holder.getMethod("start").invoke(null);
+            } catch (InvocationTargetException failure) {
+                throw failure.getCause();
+            }
+        });
     }
 
     @Test

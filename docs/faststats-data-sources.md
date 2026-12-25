@@ -17,7 +17,7 @@ dashboards: `minecraft_version` was renamed to `game_version` in SDK 0.28.1, so 
 SDK still send the old key, and SDK 0.29.4 added a boolean `client` that separates client installs from
 servers.
 
-A context submits 30 seconds after it is ready, then every 30 minutes, and once more at shutdown. The
+A context submits 30 seconds after submission starts, then every 30 minutes, and once more at shutdown. The
 shutdown send is one metrics request, plus one error request when reports are pending. Each request times
 out after 3 seconds when the connection or the response headers stall, and that timeout does not cover a
 stalled name lookup or a stalled response body. The SDK runs the shutdown send itself on Fabric
@@ -49,8 +49,8 @@ context exists. `ErrorReporter` holds a report raised then, at most one per sour
 the context starts, which is why a malformed config still reports on the boot that found it. That holds
 only while the file's text has `"metrics": true`: a first load that fails turns metrics off otherwise,
 so no context starts and that boot sends nothing. It also holds only while `errorsWillSend` is true at that
-flush. On a client with the consent screen unanswered, or on a server's first run, the flush discards the
-report, and the limit of one per source then blocks that source for the rest of the session, so the report
+flush. On a client with the consent screen unanswered, or on a server's first run, the report is never
+sent, and the limit of one per source then blocks that source for the rest of the session, so the report
 comes from the next boot that finds the same failure. A report raised later in that session, before the
 answer, is discarded the same way.
 
@@ -61,19 +61,19 @@ install. A client gets the SDK's consent screen instead, because this mod calls 
 once at the title screen, on a fresh install and on one that already has that file, and Esc does not close
 it that time. This mod submits nothing from that client before it is answered. Closing it applies its
 choices at once to every FastStats context on that client and saves them in that file. Its boxes start
-ticked on a first run, so pressing Done unchanged starts submission during that run, at the next scheduled send or the
-shutdown send. The first batch after an answer includes every count since game start or the last accepted
+ticked on a first run, so pressing Done unchanged starts submission during that run, and the first send
+follows 30 seconds later or at shutdown, whichever comes first. The first batch after an answer includes every count since game start or the last accepted
 submission, because increments are not gated on consent, so it can hold counts from before the answer or
 from while submission was off.
 `-Dfaststats.enabled=false`, which dev runs set, keeps it from opening. Our own `metrics` config option
 decides whether a context is created at all, so a boot with it off keeps this mod out of that screen.
 
-The game's telemetry options screen has a FastStats button that reopens the consent screen. SDK 0.31.0's
-`ConsentScreen` constructor throws when no FastStats context is registered, so a press opens nothing and the
-game logs an error. `TelemetryButtonGuard` deactivates the button in that state: `metrics` off with no other
-FastStats mod on the install, or after `FastStatsBridge.stop` with none left. It checks when the screen first
-opens, so a press in the same input poll finds the button inactive, and then every client tick on Fabric and
-before every frame on NeoForge, so a stop while the screen is open is picked up. `OptionsScreen` disables its
+The game's telemetry options screen has a FastStats button that reopens the consent screen. The SDK adds it
+only when a FastStats context is registered as the screen opens, and its `ConsentScreen` constructor throws
+when none is registered, so a press after the last context stopped opens nothing and the game logs an error.
+`TelemetryButtonGuard` deactivates the button in that state, which `FastStatsBridge.stop` causes when no
+other FastStats mod is left, for example a `/cleanse reload` from a LAN guest or a command block while the
+screen is open. It checks every client tick on Fabric and before every frame on NeoForge. `OptionsScreen` disables its
 Telemetry Data button on an account that does not allow telemetry, which leaves that file as the way to change
 the answer there.
 
@@ -184,10 +184,10 @@ in FS with these `reference_id`s, data starts landing on the next submission.
 created. Turning it off later, through `/cleanse reload` or the config screen, calls `FastStatsBridge.stop`,
 which ends all traffic at once: no final batch goes out, queued error reports are dropped, and uncaught
 exception tracking is detached. There are two exceptions. Another mod nesting a newer FastStats that lacks
-the `SimpleContext.submissionActive` field can let a final batch go out, and the log says so. A request the
+`SimpleContext.stopSubmission` can let a final batch go out, and the log says so. A request the
 `GameShuttingDownEvent` send already has in flight finishes, because `stop` does not wait for that send, and
-the send makes no further request. Turning `metrics` back on takes effect at the next game start, because a
-stopped context cannot restart. A reload that fails to read the file neither stops nor starts FastStats.
+the send makes no further request. Turning `metrics` back on takes effect at the next game start, because the
+context is created only then. A reload that fails to read the file neither stops nor starts FastStats.
 
 ---
 
@@ -211,16 +211,20 @@ Separate FS feature from metrics; **not** a data source you define.
 - **When reports send:** with the metrics schedule above. A failed send keeps the reports and retries on the
   next cycle, and the send at shutdown is the last attempt. `FastStatsBridge` queues a report only while
   `errorsWillSend` is true. That needs a context, which does not exist when `metrics` was off at game start,
-  when FastStats could not start (it is not loaded on this game version, for example), or after
+  when FastStats could not start (another mod's FastStats with a different API was loaded in its place,
+  or `config/faststats` could not be read or written), or after
   `FastStatsBridge.stop`. It needs error tracking on, which `enabled=false` or `submitErrors=false` in
   `config/faststats/config.properties` turns off, as does a choice on the FastStats consent screen. It also
-  needs submission active, which is false on a client until the consent screen is closed with metrics or
-  errors ticked, on a server during the run that creates that file, and after the shutdown send.
+  needs submission active or about to start. Submission is off on a client until the consent screen is
+  closed with metrics or errors ticked, and after the shutdown send. A dedicated server starts it once the
+  server has started, except during the run that creates that file, so a report queued before then goes out
+  with the first batch. In a run where another FastStats mod created that file, a report raised before the
+  server has started can be queued and then dropped at shutdown.
   With `metrics` off in the config, `/cleanse testerror` answers
   `command.cleansingpotions.testerror_disabled`. With it on while `errorsWillSend` is false, the command
   answers `command.cleansingpotions.testerror_inactive`, which names the unanswered consent screen, the
-  first run, the opt-out in that file, a stop until the next game start, and FastStats not being loaded on
-  this game version. Neither
+  first run, the opt-out in that file, a stop until the next game start, and FastStats failing to start.
+  Neither
   answer queues a report.
 - **Context:** each error report also carries the current metric values, unless the owner set
   `submitAdditionalMetrics=false`.

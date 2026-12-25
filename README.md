@@ -153,11 +153,12 @@ These turn it off:
 
 On a client, that screen opens once at the title screen, and this mod sends nothing from that client until
 it is answered. Its boxes start ticked, so pressing Done unchanged turns sending on. The first batch goes out
-at the next scheduled send, at most 30 minutes later, or when the game closes, and it includes what this mod
-counted earlier in that session, including while sending was off.
+30 seconds later, or when the game closes if that comes first, and it includes what this mod counted earlier
+in that session, including while sending was off.
 The answer is saved in that file and covers every FastStats mod on the install. The FastStats button in the
-game's telemetry options reopens the screen. That button is greyed out while no FastStats mod is running,
-such as when `metrics` is off, and the game disables those options on an account that does not allow
+game's telemetry options reopens the screen. That button is missing while no FastStats mod is running,
+such as when `metrics` is off, and greyed out if FastStats stops while that screen is open. The game
+disables those options on an account that does not allow
 telemetry, so the file is the way to change the answer in those cases. On a dedicated server there is no
 screen: FastStats sends nothing during the run that creates that file, so you can opt out before anything
 is sent.

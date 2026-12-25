@@ -60,8 +60,8 @@ public class CleansingPotionsFabric implements ModInitializer {
             try {
                 FabricFastStats.start();
             } catch (RuntimeException | LinkageError | ServiceConfigurationError failure) {
-                // The nested FastStats mod pins one exact Minecraft version, so a patch release can
-                // reject it, and creating the context reads and writes config/faststats.
+                // The loader can reject the nested FastStats mod or load another mod's FastStats in
+                // its place, and creating the context reads and writes config/faststats.
                 Constants.LOG.warn("FastStats is unavailable; continuing without metrics ({})",
                     failure.toString());
             }
