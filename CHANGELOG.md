@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 semantic versioning.
 
+## [Unreleased]
+
+**Metrics**
+- Updated the bundled FastStats to 0.33.1.
+- Metrics keep working on an install where another mod bundles FastStats 0.33. This mod sent nothing there before.
+- On Fabric, metrics also work on a Minecraft patch release, which the bundled FastStats refused before.
+- After the consent screen is answered with sending on, the first batch goes out 30 seconds after the answer. Before, it went out at the next scheduled send: 30 seconds after game start, then every 30 minutes.
+- The FastStats button in the game's telemetry options is left out while no FastStats mod is running, instead of greyed out. It is still greyed out if FastStats stops while that screen is open.
+
 ## [0.3.0]
 
 **Minecraft versions**

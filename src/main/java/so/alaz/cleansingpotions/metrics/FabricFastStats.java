@@ -1,21 +1,16 @@
 package so.alaz.cleansingpotions.metrics;
 
 //? fabric {
-import dev.faststats.fabric.FabricContext;
+import dev.faststats.fabric.FastStatsFabric;
 import so.alaz.cleansingpotions.Constants;
 
 // Creates the Fabric FastStats context. This class holds every dev.faststats type the entrypoint
-// needs, so the entrypoint links when the nested FastStats mod was rejected. The JVM verifies this
-// class on the first call to start, so callers must call it directly inside their guard: a method
-// reference would link outside the try.
+// needs, so the entrypoint and this class link without FastStats, and the missing classes fail when
+// start runs.
 public final class FabricFastStats {
 
     public static void start() {
-        FastStatsBridge.start(tracker -> new FabricContext.Factory(Constants.MOD_ID, FastStatsBridge.PROJECT_TOKEN)
-            .requireConsent()
-            .metrics(FastStatsBridge::registerMetrics)
-            .errorTrackerService(tracker)
-            .create());
+        FastStatsBridge.start(() -> FastStatsFabric.builder(Constants.MOD_ID));
     }
 
     private FabricFastStats() {

@@ -6,8 +6,8 @@ plugins {
 val mcVersion = project.name.substringBeforeLast("-")
 fun dep(key: String): String = property("${key}_$mcVersion") as String
 
-// The nested FastStats mod requires this exact Minecraft version and FML treats a missing required
-// dependency as fatal, so a wider range here could never load.
+// FML treats a missing required dependency as fatal, so this range must stay inside the nested FastStats
+// mod's Minecraft range, which runs from its own version up to the next one FastStats publishes for.
 val neoMcRange = "[$mcVersion]"
 
 val modVersion = property("version").toString()

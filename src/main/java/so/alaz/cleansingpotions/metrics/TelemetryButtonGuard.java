@@ -8,9 +8,9 @@ import net.minecraft.client.gui.screens.telemetry.TelemetryInfoScreen;
 
 import java.util.List;
 
-// Client only. SDK 0.31.0 adds a FastStats button to the telemetry screen, and the ConsentScreen
-// constructor that button calls throws when no FastStats context is registered, so a press opens nothing
-// and the game logs an error.
+// Client only. The SDK adds a FastStats button to the telemetry screen when a FastStats context is
+// registered as the screen initialises, and the ConsentScreen constructor that button calls throws when
+// none is registered, so a press after the last context stopped opens nothing and the game logs an error.
 public final class TelemetryButtonGuard {
 
     /**
