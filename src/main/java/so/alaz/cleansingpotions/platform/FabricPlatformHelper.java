@@ -8,12 +8,16 @@ import so.alaz.cleansingpotions.Constants;
 import so.alaz.cleansingpotions.metrics.ErrorReporter;
 import so.alaz.cleansingpotions.platform.services.IPlatformHelper;
 
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
 import java.nio.file.Path;
 
 public class FabricPlatformHelper implements IPlatformHelper {
     public static final String PERMISSIONS_MOD_ID = "fabric-permissions-api-v0";
 
     private static final String USE_NODE = Constants.MOD_ID + ".use";
+    private static final MethodType CHECK = MethodType.methodType(boolean.class, Entity.class, String.class, boolean.class);
 
     @Override
     public String getPlatformName() {
@@ -39,8 +43,10 @@ public class FabricPlatformHelper implements IPlatformHelper {
         }
         try {
             Class<?> permissions = Class.forName("me.lucko.fabric.api.permissions.v0.Permissions");
-            return (boolean) permissions.getMethod("check", Entity.class, String.class, boolean.class)
-                .invoke(null, player, USE_NODE, true);
+            // findStatic resolves only this overload. Class.getMethod resolves every public method's parameter
+            // types, so it throws when another overload names a class this Minecraft version lacks.
+            MethodHandle check = MethodHandles.publicLookup().findStatic(permissions, "check", CHECK);
+            return (boolean) check.invoke(player, USE_NODE, true);
         } catch (Throwable reflectionFailed) {
             // The permissions mod is installed but its API does not match, so every check returns the default.
             ErrorReporter.report("permissions:fabric-permissions-api", reflectionFailed);

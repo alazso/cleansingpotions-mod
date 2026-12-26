@@ -3,6 +3,7 @@ package so.alaz.cleansingpotions;
 //? fabric {
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 //? if >=26.3 {
 /*import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
@@ -39,7 +40,10 @@ public class CleansingPotionsFabric implements ModInitializer {
             ModEntities.CLEANSING_POTION_KEY, ModEntities.CLEANSING_POTION);
         Registry.register(BuiltInRegistries.ENTITY_TYPE,
             ModEntities.CLEANSING_CLOUD_KEY, ModEntities.CLEANSING_CLOUD);
+        //? if <26.4 {
         ModItems.registerDispenserBehaviors();
+        //?}
+        CreativeModeTabEvents.modifyOutputEvent(ModItems.CREATIVE_TAB).register(ModItems::addToCreativeTab);
         //? if >=26.3 {
         /*ResourceConditions.register(FabricBrewingCondition.TYPE);
         *///?}

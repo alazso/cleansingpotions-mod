@@ -36,16 +36,19 @@ Everything is made at a brewing stand, the way you would expect:
 Lingering potions are the end of the chain, so the bottle slots do not accept them. The slots also refuse
 a potion when the config has switched off every brew that takes it.
 
-On Minecraft 26.3 these are ordinary data pack recipes, living in
+On Minecraft 26.3 and 26.4 these are ordinary data pack recipes, living in
 `data/cleansingpotions/recipe/brewing`, so you can override or remove any of them with a data pack.
 On 26.2 they are built in.
 
-The config can switch them off on both versions: `brewingEnabled` covers all of them, `splashEnabled`
+The config can switch them off on every version: `brewingEnabled` covers all of them, `splashEnabled`
 the gunpowder step, and `lingeringEnabled` the dragon's breath step. On 26.2 a change applies at once.
-On 26.3 a change applies on the next world load, `/reload`, or `/cleanse reload`, because the recipes
-are only rebuilt when data loads. A hand edit to the config file is read at game start, by
-`/cleanse reload`, or when the config screen opens, on either version. Closing the screen without saving
+On 26.3 and 26.4 a change applies on the next world load, `/reload`, or `/cleanse reload`, because the
+recipes are only rebuilt when data loads. A hand edit to the config file is read at game start, by
+`/cleanse reload`, or when the config screen opens, on any version. Closing the screen without saving
 does not undo that read.
+
+In creative mode all nine potions are in the Food & Drinks tab, after the vanilla lingering potions, and
+the search tab finds them.
 
 ## Using them
 
@@ -61,8 +64,8 @@ hand. A dispenser still fires it, and it shatters with no effect.
 The `/cleanse` command (or the full `/cleansingpotions`) is limited to operators:
 
 * `/cleanse give <cleansing|soothing|purging> [regular|splash|lingering] [players]` hands out any potion.
-* `/cleanse reload` rereads the config file, and on 26.3 also reloads data packs so the recipe toggles
-  apply. If the file cannot be read it says so, and the previous settings stay.
+* `/cleanse reload` rereads the config file, and on 26.3 and 26.4 also reloads data packs so the recipe
+  toggles apply. If the file cannot be read it says so, and the previous settings stay.
 * `/cleanse testerror` queues an intentional test error with FastStats, for operators checking that error
   reporting works. If FastStats is not sending error reports, it says so and queues nothing.
 
@@ -167,13 +170,14 @@ the file's text holds `"metrics": true`.
 
 **Update check.** On the first world join of a session, the client asks the Modrinth API whether a newer
 release exists for your game version and loader, and shows a toast if there is one. On a Fabric patch
-release such as 26.3.1 it also asks about 26.3, because a Fabric jar for 26.3 loads there. The request
+release such as 26.4.1 it also asks about 26.4, because a Fabric jar for 26.4 loads there. The request
 carries the game version, the loader, and the mod version (in its user agent). It runs only on clients,
 never on dedicated servers. Set `checkForUpdates` to `false` to turn it off.
 
 ## Requirements
 
-Minecraft 26.2 or 26.3, with a separate jar for each version and loader.
+Minecraft 26.2 or 26.3 on Fabric and NeoForge, or 26.4 on Fabric, with a separate jar for each version
+and loader. The 26.4 Fabric jar also runs on 26.4.1.
 
 Fabric:
 * Fabric API

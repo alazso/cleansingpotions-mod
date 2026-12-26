@@ -10,6 +10,9 @@ fun dep(key: String): String = property("${key}_$mcVersion") as String
 // excludes the next drop's prereleases.
 val nextMc = mcVersion.split(".").let { "${it[0]}.${it[1].toInt() + 1}" }
 val fabricMcRange = ">=$mcVersion <$nextMc-"
+val storeGameVersions = findProperty("fabric_game_versions_$mcVersion")?.toString()
+    ?.split(",")?.map(String::trim)?.filter(String::isNotEmpty)
+    ?: listOf(mcVersion)
 
 val modVersion = property("version").toString()
 version = "$modVersion+$mcVersion"
@@ -138,7 +141,7 @@ publishMods {
     modrinth {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         projectId = property("modrinth_id").toString()
-        minecraftVersions.add(mcVersion)
+        minecraftVersions.addAll(storeGameVersions)
         requires("fabric-api")
         optional("cloth-config")
         optional("modmenu")
@@ -146,7 +149,7 @@ publishMods {
     curseforge {
         accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
         projectId = property("curseforge_id").toString()
-        minecraftVersions.add(mcVersion)
+        minecraftVersions.addAll(storeGameVersions)
         client = true
         server = true
         requires { slug = "fabric-api" }

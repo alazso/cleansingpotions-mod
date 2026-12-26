@@ -6,6 +6,12 @@ semantic versioning.
 
 ## [Unreleased]
 
+**Minecraft versions**
+- Added Minecraft 26.4 on Fabric. The jar loads on 26.4 and 26.4.1, and is listed under both on Modrinth and CurseForge. NeoForge stays on 26.2 and 26.3.
+
+**Potions**
+- All nine potions are in the creative inventory: the Food & Drinks tab lists them after the vanilla lingering potions, and the search tab finds them.
+
 **Metrics**
 - Updated the bundled FastStats to 0.33.1.
 - Metrics keep working on an install where another mod bundles FastStats 0.33. This mod sent nothing there before.

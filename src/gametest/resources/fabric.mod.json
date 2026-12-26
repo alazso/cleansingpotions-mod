@@ -13,7 +13,8 @@
       "so.alaz.cleansingpotions.gametest.DispenserGameTest",
       "so.alaz.cleansingpotions.gametest.AreaReachGameTest",
       "so.alaz.cleansingpotions.gametest.PlayerGameTest",
-      "so.alaz.cleansingpotions.gametest.MetricsGameTest"
+      "so.alaz.cleansingpotions.gametest.MetricsGameTest",
+      "so.alaz.cleansingpotions.gametest.CreativeTabGameTest"
     ]
   },
   "depends": {

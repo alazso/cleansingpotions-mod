@@ -98,7 +98,7 @@ Increment-by-1 (or by N) counters. All are non-negative whole numbers.
 | Cleanse Operations | `cleanse_operations` | number | Scalar | false | false | 0 | - | `EffectCleanser.cleanse` (per entity with removed > 0) |
 | Effects Removed | `effects_removed` | number | Scalar | false | false | 0 | - | `EffectCleanser.cleanse` (per effect removed) |
 | Lingering Clouds Spawned | `lingering_clouds_spawned` | number | Scalar | false | false | 0 | - | `CleansingPotionEntity.spawnCloud`, dispensed potions included |
-| Potions Brewed | `potions_brewed` | number | Scalar | false | false | 0 | - | One per brewed bottle: `PotionBrewingMixin.mix` (non-empty result) on 26.2, `BrewingStandBrewMixin` (a recipe output that is one of this mod's potions) on 26.3 |
+| Potions Brewed | `potions_brewed` | number | Scalar | false | false | 0 | - | One per brewed bottle: `PotionBrewingMixin.mix` (non-empty result) on 26.2, `BrewingStandBrewMixin` (a recipe output that is one of this mod's potions) on 26.3 and 26.4 |
 | Cooldown Blocks | `cooldown_blocks` | number | Scalar | false | false | 0 | - | `CleansingThrowItem.use` (cooldown refusal). Counts each retry while the use button is held |
 | Permission Denials | `permission_denials` | number | Scalar | false | false | 0 | - | `CleansingPotionItem.use`, `CleansingThrowItem.use` (`PermissionGate.allowsUse` false). Counts each retry while the use button is held |
 | Commands Executed | `commands_executed` | number | Scalar | false | false | 0 | - | `CleansingCommand.give`, `reload`, and `testError` (when a report was queued) |
@@ -121,8 +121,8 @@ Per-category counts. Keep these as Maps rather than one source per category so n
 
 > **26.3 brewing counts start after 0.3.0.** The 0.3.0 jars for 26.3 count no brews, so
 > `potions_brewed` and `brews_by_recipe` report zero from those installs. Read a gap in those two as
-> version mix, not as players brewing less. From the release after 0.3.0, the 26.3 jars count each bottle
-> that a brewing stand makes into one of this mod's potions, from this mod's recipes or from a data pack's.
+> version mix, not as players brewing less. From the release after 0.3.0, the 26.3 and 26.4 jars count each
+> bottle that a brewing stand makes into one of this mod's potions, from this mod's recipes or from a data pack's.
 > The count hooks the `BrewingRecipe.assemble` call in `BrewingStandBlockEntity.doBrew`. If a Minecraft
 > patch release (on Fabric) or a NeoForge update stops making that call, brews go uncounted and the game
 > still loads.
@@ -163,10 +163,10 @@ by how the mod is configured. Booleans use no numeric validation. Loading or sav
 | Force-Remove List | `force_remove_effects` | string | Array | n/a | n/a | n/a | n/a |
 | Force-Keep List | `force_keep_effects` | string | Array | n/a | n/a | n/a | n/a |
 
-`brewing_enabled`, `splash_enabled`, and `lingering_enabled` mean the same on both 26.2 and 26.3. On 26.2
-the brewing mixin reads them live. On 26.3 they gate the JSON recipes through the
+`brewing_enabled`, `splash_enabled`, and `lingering_enabled` mean the same on every version. On 26.2
+the brewing mixin reads them live. On 26.3 and 26.4 they gate the JSON recipes through the
 `cleansingpotions:brewing` load condition, so the recipes follow at the next data load while these values
-already show the new setting. `splash_enabled` and `lingering_enabled` also decide on both versions whether
+already show the new setting. `splash_enabled` and `lingering_enabled` also decide on every version whether
 a potion of that type can be thrown and has any effect.
 
 ---
