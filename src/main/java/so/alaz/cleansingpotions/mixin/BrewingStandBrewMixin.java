@@ -1,7 +1,7 @@
 package so.alaz.cleansingpotions.mixin;
 
 // From 26.3 the brewing stand makes each bottle from a minecraft:brewing recipe. Listed in
-// cleansingpotions.mixins.26.3.json, which the 26.3 jars ship as cleansingpotions.mixins.json.
+// cleansingpotions.mixins.26.3.json, which the jars for 26.3 and later ship as cleansingpotions.mixins.json.
 //? if >=26.3 {
 /*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.world.item.ItemStack;

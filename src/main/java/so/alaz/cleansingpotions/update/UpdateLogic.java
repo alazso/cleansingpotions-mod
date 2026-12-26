@@ -40,7 +40,7 @@ public final class UpdateLogic {
      *
      * <p>On Fabric, a game id with more than two dot-separated parts also asks for its first two parts:
      * 26.3.1 sends 26.3.1 and 26.3, because a Fabric jar loads on every patch release of its Minecraft
-     * drop and is tagged with the drop alone. Every other case sends the game id alone. A NeoForge jar
+     * drop and can be tagged with the drop alone. Every other case sends the game id alone. A NeoForge jar
      * pins one exact version, so a jar tagged 26.3 would refuse to load on 26.3.1.
      */
     public static String queryUrl(String loader, String game) {

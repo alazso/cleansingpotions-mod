@@ -1,6 +1,9 @@
 package so.alaz.cleansingpotions.item;
 
 import net.minecraft.core.component.DataComponents;
+//? if >=26.4 {
+/*import net.minecraft.core.dispenser.DispenseBehaviorIds;
+*///?}
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
@@ -8,7 +11,9 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumables;
+//? if <26.4 {
 import net.minecraft.world.level.block.DispenserBlock;
+//?}
 import so.alaz.cleansingpotions.CleansingPotions;
 import so.alaz.cleansingpotions.core.CleanseMode;
 
@@ -52,7 +57,7 @@ public final class ModItems {
                 Item.Properties properties = new Item.Properties().setId(key).stacksTo(1);
                 Item item = variant == MilkVariant.REGULAR
                     ? new CleansingPotionItem(drinkable(properties), mode)
-                    : new CleansingThrowItem(properties, variant, mode);
+                    : new CleansingThrowItem(throwable(properties), variant, mode);
                 byMode.put(mode, item);
                 ENTRIES.add(new Entry(key, item));
             }
@@ -70,6 +75,17 @@ public final class ModItems {
             .usingConvertsTo(Items.GLASS_BOTTLE);
     }
 
+    //? if >=26.4 {
+    /*/^* Makes dispensers throw the potion with vanilla's thrown potion behaviour. ^/
+    private static Item.Properties throwable(Item.Properties properties) {
+        return properties.dispensed(DispenseBehaviorIds.THROWN_POTION);
+    }
+    *///?} else {
+    // Dispensers get their behaviour for these items from registerDispenserBehaviors.
+    private static Item.Properties throwable(Item.Properties properties) {
+        return properties;
+    }
+
     /**
      * Makes dispensers throw the splash and lingering potions. Requires {@link #build} first, and must run
      * on the main thread: {@link DispenserBlock#DISPENSER_REGISTRY} is not thread-safe.
@@ -81,6 +97,7 @@ public final class ModItems {
             }
         }
     }
+    //?}
 
     /**
      * Appends every potion to a tab's output in registration order: regular, splash, then lingering, each as

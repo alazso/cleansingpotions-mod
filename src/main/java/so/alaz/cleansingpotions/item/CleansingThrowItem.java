@@ -72,6 +72,7 @@ public class CleansingThrowItem extends CleansingItem implements ProjectileItem 
         return new CleansingPotionEntity(level, pos.x(), pos.y(), pos.z(), stack);
     }
 
+    //? if <26.4 {
     @Override
     public DispenseConfig createDispenseConfig() {
         return DispenseConfig.builder()
@@ -79,4 +80,5 @@ public class CleansingThrowItem extends CleansingItem implements ProjectileItem 
             .power(DispenseConfig.DEFAULT.power() * 1.25F)
             .build();
     }
+    //?}
 }

@@ -40,7 +40,9 @@ public class CleansingPotionsFabric implements ModInitializer {
             ModEntities.CLEANSING_POTION_KEY, ModEntities.CLEANSING_POTION);
         Registry.register(BuiltInRegistries.ENTITY_TYPE,
             ModEntities.CLEANSING_CLOUD_KEY, ModEntities.CLEANSING_CLOUD);
+        //? if <26.4 {
         ModItems.registerDispenserBehaviors();
+        //?}
         CreativeModeTabEvents.modifyOutputEvent(ModItems.CREATIVE_TAB).register(ModItems::addToCreativeTab);
         //? if >=26.3 {
         /*ResourceConditions.register(FabricBrewingCondition.TYPE);
