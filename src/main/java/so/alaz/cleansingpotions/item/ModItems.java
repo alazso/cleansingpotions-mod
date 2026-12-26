@@ -3,6 +3,8 @@ package so.alaz.cleansingpotions.item;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumables;
@@ -24,6 +26,9 @@ public final class ModItems {
 
     public record Entry(ResourceKey<Item> key, Item item) {
     }
+
+    /** The creative tab that lists the potions. */
+    public static final ResourceKey<CreativeModeTab> CREATIVE_TAB = CreativeModeTabs.FOOD_AND_DRINKS;
 
     private static final List<Entry> ENTRIES = new ArrayList<>();
     private static final Map<MilkVariant, Map<CleanseMode, Item>> BY_VARIANT =
@@ -74,6 +79,16 @@ public final class ModItems {
             if (entry.item() instanceof CleansingThrowItem) {
                 DispenserBlock.registerProjectileBehavior(entry.item());
             }
+        }
+    }
+
+    /**
+     * Appends every potion to a tab's output in registration order: regular, splash, then lingering, each as
+     * Cleansing, Soothing, then Purging. Requires {@link #build} first.
+     */
+    public static void addToCreativeTab(CreativeModeTab.Output output) {
+        for (Entry entry : ENTRIES) {
+            output.accept(entry.item());
         }
     }
 

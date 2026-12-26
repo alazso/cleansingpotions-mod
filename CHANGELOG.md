@@ -6,6 +6,9 @@ semantic versioning.
 
 ## [Unreleased]
 
+**Potions**
+- All nine potions are in the creative inventory: the Food & Drinks tab lists them after the vanilla lingering potions, and the search tab finds them.
+
 **Metrics**
 - Updated the bundled FastStats to 0.33.1.
 - Metrics keep working on an install where another mod bundles FastStats 0.33. This mod sent nothing there before.

@@ -47,6 +47,9 @@ are only rebuilt when data loads. A hand edit to the config file is read at game
 `/cleanse reload`, or when the config screen opens, on either version. Closing the screen without saving
 does not undo that read.
 
+In creative mode all nine potions are in the Food & Drinks tab, after the vanilla lingering potions, and
+the search tab finds them.
+
 ## Using them
 
 Drink one to clean up your own effects. Throw a splash to catch everyone in range, or set it to affect

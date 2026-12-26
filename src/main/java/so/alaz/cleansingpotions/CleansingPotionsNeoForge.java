@@ -15,6 +15,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -49,6 +50,7 @@ public class CleansingPotionsNeoForge {
         // Items must be built in RegisterEvent: registries are frozen by constructor time on NeoForge.
         modBus.addListener(this::onRegister);
         modBus.addListener(this::onCommonSetup);
+        modBus.addListener(this::onBuildCreativeTab);
         NeoForge.EVENT_BUS.addListener(this::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(this::onGatherPermissionNodes);
         NeoForge.EVENT_BUS.addListener(this::onServerStarting);
@@ -105,6 +107,12 @@ public class CleansingPotionsNeoForge {
     private void onCommonSetup(FMLCommonSetupEvent event) {
         // Common setup listeners run in parallel off the main thread, and the behaviour map is not thread-safe.
         event.enqueueWork(ModItems::registerDispenserBehaviors);
+    }
+
+    private void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (ModItems.CREATIVE_TAB.equals(event.getTabKey())) {
+            ModItems.addToCreativeTab(event);
+        }
     }
 
     private void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
