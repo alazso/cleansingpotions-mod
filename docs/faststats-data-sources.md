@@ -98,7 +98,7 @@ Increment-by-1 (or by N) counters. All are non-negative whole numbers.
 | Cleanse Operations | `cleanse_operations` | number | Scalar | false | false | 0 | - | `EffectCleanser.cleanse` (per entity with removed > 0) |
 | Effects Removed | `effects_removed` | number | Scalar | false | false | 0 | - | `EffectCleanser.cleanse` (per effect removed) |
 | Lingering Clouds Spawned | `lingering_clouds_spawned` | number | Scalar | false | false | 0 | - | `CleansingPotionEntity.spawnCloud`, dispensed potions included |
-| Potions Brewed | `potions_brewed` | number | Scalar | false | false | 0 | - | `PotionBrewingMixin.mix` (non-empty result). **26.2 only** |
+| Potions Brewed | `potions_brewed` | number | Scalar | false | false | 0 | - | One per brewed bottle: `PotionBrewingMixin.mix` (non-empty result) on 26.2, `BrewingStandBrewMixin` (a recipe output that is one of this mod's potions) on 26.3 |
 | Cooldown Blocks | `cooldown_blocks` | number | Scalar | false | false | 0 | - | `CleansingThrowItem.use` (cooldown refusal). Counts each retry while the use button is held |
 | Permission Denials | `permission_denials` | number | Scalar | false | false | 0 | - | `CleansingPotionItem.use`, `CleansingThrowItem.use` (`PermissionGate.allowsUse` false). Counts each retry while the use button is held |
 | Commands Executed | `commands_executed` | number | Scalar | false | false | 0 | - | `CleansingCommand.give`, `reload`, and `testError` (when a report was queued) |
@@ -117,13 +117,15 @@ Per-category counts. Keep these as Maps rather than one source per category so n
 | Potions Used by Variant | `potions_used_by_variant` | number | Map | false | false | 0 | - | `regular`, `splash`, `lingering`. Player drinks and throws only |
 | Effects Removed by Disposition | `effects_removed_by_disposition` | number | Map | false | false | 0 | - | `beneficial`, `harmful`, `neutral` |
 | Effects Removed by Type | `effects_removed_by_type` | number | Map | false | false | 0 | - | effect registry ids, e.g. `minecraft:poison` *(high cardinality, includes modded effects)* |
-| Brews by Recipe | `brews_by_recipe` | number | Map | false | false | 0 | - | `cleansing`, `soothing`, `purging`, `splash`, `lingering`. **26.2 only** |
+| Brews by Recipe | `brews_by_recipe` | number | Map | false | false | 0 | - | `cleansing`, `soothing`, `purging` for a regular potion by its mode; `splash`, `lingering` for a throwable by its variant |
 
-> **Brewing counters stop at 26.2.** On 26.3 brewing is a data pack recipe type and `PotionBrewing` does
-> not exist, so the mixin that is the only caller of `CleansingMetrics.potionBrewed` does not ship in the
-> 26.3 jars. `potions_brewed` and `brews_by_recipe` therefore report zero from 26.3 installs. Read a
-> decline in those two as version mix, not as players brewing less. Feeding them on 26.3 needs a hook into
-> the brewing stand's recipe path, which means a mixin in the 26.3 jars.
+> **26.3 brewing counts start after 0.3.0.** The 0.3.0 jars for 26.3 count no brews, so
+> `potions_brewed` and `brews_by_recipe` report zero from those installs. Read a gap in those two as
+> version mix, not as players brewing less. From the release after 0.3.0, the 26.3 jars count each bottle
+> that a brewing stand makes into one of this mod's potions, from this mod's recipes or from a data pack's.
+> The count hooks the `BrewingRecipe.assemble` call in `BrewingStandBlockEntity.doBrew`. If a Minecraft
+> patch release (on Fabric) or a NeoForge update stops making that call, brews go uncounted and the game
+> still loads.
 
 ---
 

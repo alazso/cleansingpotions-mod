@@ -7,6 +7,7 @@ import so.alaz.cleansingpotions.core.EffectDisposition;
 import so.alaz.cleansingpotions.item.MilkVariant;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.entry;
 
 class CleansingMetricsTest {
 
@@ -29,7 +30,7 @@ class CleansingMetricsTest {
 
     @Test
     void snapshotOmitsCountersAtZero() {
-        CleansingMetrics.potionBrewed("recipe_a");
+        CleansingMetrics.potionBrewed(MilkVariant.REGULAR, CleanseMode.ALL);
         CleansingMetrics.brewsByRecipe();
         CleansingMetrics.commitAll();
         assertThat(CleansingMetrics.brewsByRecipe()).isEmpty();
@@ -37,20 +38,33 @@ class CleansingMetricsTest {
 
     @Test
     void commitKeepsIncrementsThatLandAfterTheSnapshot() {
-        CleansingMetrics.potionBrewed("recipe_b");
-        assertThat(CleansingMetrics.brewsByRecipe()).containsEntry("recipe_b", 1L);
+        CleansingMetrics.potionBrewed(MilkVariant.SPLASH, CleanseMode.ALL);
+        assertThat(CleansingMetrics.brewsByRecipe()).containsEntry("splash", 1L);
         CleansingMetrics.POTIONS_BREWED.peek();
-        CleansingMetrics.potionBrewed("recipe_b");
+        CleansingMetrics.potionBrewed(MilkVariant.SPLASH, CleanseMode.ALL);
         CleansingMetrics.commitAll();
-        assertThat(CleansingMetrics.brewsByRecipe()).containsEntry("recipe_b", 1L);
+        assertThat(CleansingMetrics.brewsByRecipe()).containsEntry("splash", 1L);
         assertThat(CleansingMetrics.POTIONS_BREWED.peek()).isEqualTo(1);
     }
 
     @Test
     void commitWithoutAReadKeepsTheCount() {
-        CleansingMetrics.potionBrewed("recipe_c");
+        CleansingMetrics.potionBrewed(MilkVariant.LINGERING, CleanseMode.ALL);
         CleansingMetrics.commitAll();
-        assertThat(CleansingMetrics.brewsByRecipe()).containsEntry("recipe_c", 1L);
+        assertThat(CleansingMetrics.brewsByRecipe()).containsEntry("lingering", 1L);
+    }
+
+    @Test
+    void aBrewIsKeyedByPotionNameOrByThrowableVariant() {
+        CleansingMetrics.potionBrewed(MilkVariant.REGULAR, CleanseMode.ALL);
+        CleansingMetrics.potionBrewed(MilkVariant.REGULAR, CleanseMode.NEGATIVE_ONLY);
+        CleansingMetrics.potionBrewed(MilkVariant.REGULAR, CleanseMode.POSITIVE_ONLY);
+        CleansingMetrics.potionBrewed(MilkVariant.SPLASH, CleanseMode.NEGATIVE_ONLY);
+        CleansingMetrics.potionBrewed(MilkVariant.LINGERING, CleanseMode.POSITIVE_ONLY);
+        assertThat(CleansingMetrics.POTIONS_BREWED.peek()).isEqualTo(5);
+        assertThat(CleansingMetrics.brewsByRecipe()).containsOnly(
+            entry("cleansing", 1L), entry("soothing", 1L), entry("purging", 1L),
+            entry("splash", 1L), entry("lingering", 1L));
     }
 
     @Test
@@ -78,15 +92,15 @@ class CleansingMetricsTest {
 
     @Test
     void committingTwiceSubtractsOnce() {
-        CleansingMetrics.potionBrewed("recipe_d");
-        CleansingMetrics.potionBrewed("recipe_d");
+        CleansingMetrics.potionBrewed(MilkVariant.REGULAR, CleanseMode.NEGATIVE_ONLY);
+        CleansingMetrics.potionBrewed(MilkVariant.REGULAR, CleanseMode.NEGATIVE_ONLY);
         CleansingMetrics.POTIONS_BREWED.peek();
         CleansingMetrics.brewsByRecipe();
         CleansingMetrics.commitAll();
-        CleansingMetrics.potionBrewed("recipe_d");
+        CleansingMetrics.potionBrewed(MilkVariant.REGULAR, CleanseMode.NEGATIVE_ONLY);
         CleansingMetrics.commitAll();
         assertThat(CleansingMetrics.POTIONS_BREWED.peek()).isEqualTo(1);
-        assertThat(CleansingMetrics.brewsByRecipe()).containsEntry("recipe_d", 1L);
+        assertThat(CleansingMetrics.brewsByRecipe()).containsEntry("soothing", 1L);
     }
 
     @Test

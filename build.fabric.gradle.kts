@@ -96,7 +96,8 @@ tasks.named("runGameTest") {
     dependsOn(cleanGameTestRun)
 }
 
-// PotionBrewing does not exist from 26.3. Those nodes ship JSON brewing recipes and no mixin.
+// PotionBrewing does not exist from 26.3. Those nodes ship JSON brewing recipes, and their mixin config
+// holds only the brew counter.
 val brewingIsDataDriven = stonecutter.current.parsed >= "26.3"
 
 val resourceProps = mapOf(
@@ -110,19 +111,14 @@ tasks.processResources {
     inputs.properties(resourceProps)
     if (brewingIsDataDriven) {
         exclude("cleansingpotions.mixins.json")
+        rename("cleansingpotions\\.mixins\\.26\\.3\\.json", "cleansingpotions.mixins.json")
     } else {
         // 26.2 has no minecraft:brewing recipe type, and loading these files logs errors.
         exclude("data/cleansingpotions/recipe/brewing/**")
+        exclude("cleansingpotions.mixins.26.3.json")
     }
     filesMatching(listOf("fabric.mod.json", "pack.mcmeta")) {
         expand(resourceProps)
-    }
-    if (brewingIsDataDriven) {
-        // fabric.mod.json must stay valid JSON in source for Fabric Loader's dev-time scan, so the
-        // entry is filtered out.
-        filesMatching("fabric.mod.json") {
-            filter { line -> if (line.contains("cleansingpotions.mixins.json")) null else line }
-        }
     }
 }
 
