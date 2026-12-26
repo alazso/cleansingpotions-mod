@@ -98,9 +98,17 @@ public final class CleansingMetrics {
         LINGERING_CLOUDS.inc();
     }
 
-    public static void potionBrewed(String recipeKey) {
+    /**
+     * Counts one brewed bottle. {@code brews_by_recipe} keys it {@code splash} or {@code lingering} by
+     * variant, and a regular potion by its potion name.
+     */
+    public static void potionBrewed(MilkVariant variant, CleanseMode mode) {
         POTIONS_BREWED.inc();
-        bump(BREWS_BY_RECIPE, recipeKey);
+        bump(BREWS_BY_RECIPE, switch (variant) {
+            case SPLASH -> "splash";
+            case LINGERING -> "lingering";
+            case REGULAR -> mode.potionName();
+        });
     }
 
     public static void cooldownBlocked() {

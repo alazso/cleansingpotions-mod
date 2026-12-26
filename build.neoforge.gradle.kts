@@ -77,7 +77,8 @@ tasks.withType<JavaExec>().matching { it.name == "runServer" }.configureEach {
     standardInput = System.`in`
 }
 
-// PotionBrewing does not exist from 26.3. Those nodes ship JSON brewing recipes and no mixin.
+// PotionBrewing does not exist from 26.3. Those nodes ship JSON brewing recipes, and their mixin config
+// holds only the brew counter.
 val brewingIsDataDriven = stonecutter.current.parsed >= "26.3"
 
 val resourceProps = mapOf(
@@ -91,9 +92,11 @@ tasks.processResources {
     inputs.properties(resourceProps)
     if (brewingIsDataDriven) {
         exclude("cleansingpotions.mixins.json")
+        rename("cleansingpotions\\.mixins\\.26\\.3\\.json", "cleansingpotions.mixins.json")
     } else {
         // 26.2 has no minecraft:brewing recipe type, and loading these files logs errors.
         exclude("data/cleansingpotions/recipe/brewing/**")
+        exclude("cleansingpotions.mixins.26.3.json")
         // The BrewingStand mixin classes exist only on Fabric.
         filesMatching("cleansingpotions.mixins.json") {
             filter { line -> if (line.contains("BrewingStand")) null else line }
@@ -101,14 +104,6 @@ tasks.processResources {
     }
     filesMatching(listOf("META-INF/neoforge.mods.toml", "pack.mcmeta")) {
         expand(resourceProps)
-    }
-    if (brewingIsDataDriven) {
-        // Removes the [[mixins]] table, because these jars ship no mixin config.
-        filesMatching("META-INF/neoforge.mods.toml") {
-            filter { line ->
-                if (line == "[[mixins]]" || line.contains("cleansingpotions.mixins.json")) null else line
-            }
-        }
     }
 }
 

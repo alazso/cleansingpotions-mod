@@ -46,16 +46,8 @@ public class PotionBrewingMixin {
         ItemStack result = CleansingBrewing.mix(input, reagent);
         if (!result.isEmpty()) {
             cir.setReturnValue(result);
-            CleansingMetrics.potionBrewed(brewKey(result));
+            CleansingMetrics.potionBrewed(MilkItemFactory.variantOf(result), MilkItemFactory.modeOf(result));
         }
-    }
-
-    private static String brewKey(ItemStack result) {
-        return switch (MilkItemFactory.variantOf(result)) {
-            case SPLASH -> "splash";
-            case LINGERING -> "lingering";
-            case REGULAR -> MilkItemFactory.modeOf(result).potionName();
-        };
     }
 }
 //?}

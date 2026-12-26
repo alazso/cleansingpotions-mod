@@ -12,6 +12,7 @@ semantic versioning.
 - On Fabric, metrics also work on a Minecraft patch release, which the bundled FastStats refused before.
 - After the consent screen is answered with sending on, the first batch goes out 30 seconds after the answer. Before, it went out at the next scheduled send: 30 seconds after game start, then every 30 minutes.
 - The FastStats button in the game's telemetry options is left out while no FastStats mod is running, instead of greyed out. It is still greyed out if FastStats stops while that screen is open.
+- On 26.3, each bottle a brewing stand makes into one of this mod's potions now counts toward `potions_brewed` and `brews_by_recipe`, as on 26.2. Both stayed at zero on 26.3 before. For this, the mod's own code on 26.3 has one mixin, on the brewing stand.
 
 ## [0.3.0]
 
