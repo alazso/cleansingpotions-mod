@@ -119,10 +119,10 @@ Per-category counts. Keep these as Maps rather than one source per category so n
 | Effects Removed by Type | `effects_removed_by_type` | number | Map | false | false | 0 | - | effect registry ids, e.g. `minecraft:poison` *(high cardinality, includes modded effects)* |
 | Brews by Recipe | `brews_by_recipe` | number | Map | false | false | 0 | - | `cleansing`, `soothing`, `purging` for a regular potion by its mode; `splash`, `lingering` for a throwable by its variant |
 
-> **26.3 brewing counts start after 0.3.0.** The 0.3.0 jars for 26.3 count no brews, so
+> **26.3 brewing counts start at 0.4.0.** The 0.3.0 jars for 26.3 count no brews, so
 > `potions_brewed` and `brews_by_recipe` report zero from those installs. Read a gap in those two as
-> version mix, not as players brewing less. From the release after 0.3.0, the 26.3 and 26.4 jars count each
-> bottle that a brewing stand makes into one of this mod's potions, from this mod's recipes or from a data pack's.
+> version mix, not as players brewing less. From 0.4.0, the 26.3 and 26.4 jars count each bottle that a
+> brewing stand makes into one of this mod's potions, from this mod's recipes or from a data pack's.
 > The count hooks the `BrewingRecipe.assemble` call in `BrewingStandBlockEntity.doBrew`. If a Minecraft
 > patch release (on Fabric) or a NeoForge update stops making that call, brews go uncounted and the game
 > still loads.

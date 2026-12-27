@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 semantic versioning.
 
-## [Unreleased]
+## [0.4.0]
 
 **Minecraft versions**
 - Added Minecraft 26.4 on Fabric. The jar loads on 26.4 and 26.4.1, and is listed under both on Modrinth and CurseForge. NeoForge stays on 26.2 and 26.3.
